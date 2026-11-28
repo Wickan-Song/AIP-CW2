@@ -43,10 +43,15 @@ booktabs, titlesec, microtype, hyperref). The compiled result is `main.pdf`
 
 ## Before submission (must edit in `main.tex`)
 
-1. `\author{...}` — replace the red TODO with the student name(s) and ID(s).
-2. §7 first paragraph — replace the TODO with the contribution statement
-   (single-author completion, or each team member's work).
+1. `\author{...}` — replace the red TODO with the three student identifiers
+   (names are already filled in).
+2. §7 first paragraph — the contribution statement is drafted from the
+   members' own description (Yang Hongyao: final review and presentation;
+   Song Xinru: architecture and model pretraining; Yang Zhicheng: model
+   visualisation and report writing). Confirm it matches the actual division
+   of work and remove the TODO note.
 
 Everything else is content-complete: hypothesis, protocol, methods, frozen
 results, negative-result interpretation, limitations, AI-use disclosure, and
-references.
+references. Prose has been through the academic-humanizer audit (two passes):
+no data number, citation key, or label changed between passes.
