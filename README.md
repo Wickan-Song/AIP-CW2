@@ -2,17 +2,15 @@
 
 **Option 2: open-set recognition on PlantSeg v7.** This project tests whether auxiliary lesion-mask supervision helps a classifier reject unseen diseases on familiar plants while preserving known-disease performance.
 
-Start with the [five-page report](report/main.pdf), the [formal experiment notebook](Formal_Experiment.ipynb), or the [experiment overview](docs/experiment-overview.md). The 24 formal training runs, frozen test evaluation, and validation error analysis are complete. A run in a fresh Colab or Kaggle environment has yet to be verified.
+## Coursework materials
 
-## Submission entry points
-
-| Item | Where to start |
+| Material | Start here |
 |---|---|
-| Formal notebook | [Formal_Experiment.ipynb](Formal_Experiment.ipynb). Run all cells in review mode to regenerate the saved results and report figures. |
-| Report | [Five-page PDF](report/main.pdf). The [LaTeX source and figure list](report/README.md) are provided for reproducibility. |
-| Inference | Use the final notebook section after restoring the assets, or run `python verify_package.py --demo` from the repository root. |
+| Formal notebook | [Formal_Experiment.ipynb](Formal_Experiment.ipynb) · Run in review mode to regenerate the results and report figures without downloading the dataset or checkpoints. |
+| Report | [Five-page report](report/main.pdf) · The [report directory](report/README.md) includes the LaTeX source and reproduction instructions. |
+| Presentation slides | [AIP304 CW2 slides (PDF)](presentation/AIP304_CW2_Slides.pdf) · Summarises the method, inference examples, findings, and limitations. |
 
-The coursework video is a separate submission. The task sheet specifies a three-minute maximum, a visible presenter, and a working inference demonstration.
+For a short explanation of the A/B assignments and experiment design, see the [experiment overview](docs/experiment-overview.md).
 
 ## Results
 
@@ -24,6 +22,8 @@ The coursework video is a separate submission. The task sheet specifies a three-
 Values are means over three paired seeds under the frozen MaxLogit rule. Both assignments met the known-class macro-F1 tolerance. Neither reached the predefined AUOSCR gain of 0.02. See the [validation error analysis](artifacts/formal/diagnostics/validation_findings.md) for lesion maps and false-acceptance examples.
 
 ## Setup and inference
+
+For working inference or a full rerun, restore the data and checkpoints first. The default notebook review mode was verified locally; an end-to-end run in a fresh Colab or Kaggle environment has yet to be verified.
 
 1. Clone this repository or download and extract the source ZIP. Run commands from the repository root.
 2. Restore the split assets from [release v0.1.0](https://github.com/Wickan-Song/AIP-CW2/releases/tag/v0.1.0), then verify the package:
