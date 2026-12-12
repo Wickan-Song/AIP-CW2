@@ -5,7 +5,7 @@
 \usepackage{amsmath}
 \usepackage{microtype}
 \usepackage[compact]{titlesec}
-\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[font=small,labelfont=bf,skip=2.5pt]{caption}
 \usepackage[round,authoryear]{natbib}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
@@ -16,21 +16,19 @@
 \renewcommand{\floatpagefraction}{0.9}
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{5}
-\setlength{\bibsep}{1.5pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{7pt plus 2pt minus 3pt}
+\setlength{\bibsep}{0.5pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 3pt}
 
 \newcommand{\tbf}[1]{\textbf{#1}}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \title{\vspace{-8mm}Lesion-mask supervision for rejecting unseen plant diseases:\\a controlled comparison on PlantSeg}
-\author{Yang Hongyao, Song Xinru, Yang Zhicheng\\[2pt]
-{\small [TODO: add student identifiers for all three members]}}
+\author{Yang Hongyao (2363361), Song Xinru (2363360), Yang Zhicheng (2363677)}
 \date{AIP304 Machine Learning, Coursework 2 (Option 2: research challenge)}
 
 \begin{document}
 \maketitle
-\vspace{-6mm}
+\vspace{-7mm}
 
 \section{Problem, motivation, and hypothesis}
 A plant-disease classifier deployed in the field will meet host--disease combinations that were absent
@@ -133,9 +131,10 @@ seeds, per assignment and arm.
 
 \begin{table}[t]
 \centering
-\caption{Frozen MaxLogit test results, mean $\pm$ SD over 3 paired seeds. AUOSCR, unknown false
-acceptance (FA), and AUROC refer to familiar-host unknowns; the last column is the unfamiliar-host
-(potato) control. Paired differences (lesion $-$ baseline) follow the $\pm$ sign.}
+\caption{Frozen MaxLogit test results, mean $\pm$ SD over 3 paired seeds. AUOSCR and unknown false
+acceptance (FA) refer to familiar-host unknowns; the last column is the unfamiliar-host (potato)
+control. Differences quoted in the text and figures use unrounded means and may differ from the
+rounded entries in the last digit.}
 \label{tab:main}
 \small
 \begin{tabular}{llccccc}
@@ -184,17 +183,21 @@ paired differences.}
 \end{figure}
 
 \subsection{Operating point and error structure}
-At the frozen thresholds, test known acceptance stayed near 91--93\% and the correct-and-accepted known
-rate near 0.72--0.76 (A: 0.757 baseline, 0.757 lesion; B: 0.715, 0.721). Most familiar-host unknowns were
-still accepted: false-acceptance rates averaged 82.5\% (baseline) and 83.0\% (lesion) in Assignment~A, and
-75.3\% and 76.5\% in Assignment~B. Figure~\ref{fig:scores} shows why. The MaxLogit distributions of known
-and familiar-host unknown images overlap heavily, and the validation-calibrated thresholds fall inside the
-unknown mode. No threshold near this operating point separates the groups.
+At the frozen thresholds, test known acceptance stayed near 91--93\%, a few points below the 95\%
+validation calibration target (95.11--95.12\%), and the correct-and-accepted known rate near 0.72--0.76
+(A: 0.757 baseline, 0.757 lesion; B: 0.715, 0.721). Most familiar-host unknowns were still accepted:
+false-acceptance rates averaged 82.5\% (baseline) and 83.0\% (lesion) in Assignment~A, and 75.3\% and
+76.5\% in Assignment~B. Figure~\ref{fig:scores} shows why. The MaxLogit distributions of known and
+familiar-host unknown images overlap heavily, and the validation-calibrated thresholds fall within the
+bulk of the familiar-host unknown distribution, below most known scores. No threshold near this
+operating point separates the groups.
 
-The accepted unknowns are not random (Figure~\ref{fig:dest}). The most frequent confusions pair visually
-similar diseases on the same host, such as zucchini powdery mildew accepted as zucchini yellow mosaic
-virus, and wheat leaf rust as wheat stripe rust. In Assignment~B the dominant flow is apple rust, a
-test-unknown class, accepted as apple scab.
+The accepted unknowns are not random (Figure~\ref{fig:dest}). Most top flows pair visually similar
+diseases on the same host, such as zucchini powdery mildew as zucchini yellow mosaic virus (the
+largest flow in Assignment~B) and wheat leaf rust as wheat stripe rust, but several cross hosts: apple
+mosaic virus as soybean mosaic and corn northern leaf blight as wheat septoria blotch (A), corn rust
+as wheat stripe rust (B). Apple rust, a test-unknown class accepted as apple scab, is the
+second-largest flow in Assignment~B.
 
 Known-class errors follow the same within-host pattern (Figure~\ref{fig:conf}). Of the pooled seed-level
 judgments, 91.5\% and 91.4\% (A, baseline and lesion) and 90.1\% and 90.6\% (B) stay on the true host.
@@ -225,7 +228,7 @@ the lowest-scoring correct reject (2.1) and false accepts as apple scab (7.4--7.
 \caption{Known-class test confusion aggregated to the seven familiar hosts, pooled over the three
 lesion-supervised seeds (cell numbers are seed-level judgments; A: 1{,}470, B: 1{,}356). The mass sits on
 the diagonal (91.4\% of A and 90.6\% of B judgments stay on the true host), and most off-diagonal
-class-level errors are within-host disease confusions (A: 190/316, B: 214/342); the largest single cell is
+class-level errors are within-host disease confusions (A: 190/317, B: 214/342); the largest single cell is
 tomato yellow leaf curl virus confused with tomato mosaic virus. Baseline panels are nearly identical; the
 full 25$\times$25 class-level matrices and all four host-level panels are in the notebook.}
 \label{fig:conf}
@@ -237,8 +240,8 @@ full 25$\times$25 class-level matrices and all four host-level panels are in the
 \caption{Test MaxLogit score distributions pooled over the six models per assignment (baseline and lesion
 $\times$ 3 seeds), for known, familiar-host unknown, and unfamiliar-host unknown images. Dashed lines are
 the per-model, per-seed thresholds calibrated on known validation images to accept at least 95\% of them.
-A: $n=490/137/26$; B: $n=452/132/26$. The distributions overlap heavily and the thresholds fall inside the
-familiar-host unknown mode.}
+A: $n=490/137/26$; B: $n=452/132/26$. The distributions overlap heavily; the thresholds fall within the
+bulk of the familiar-host unknown score distribution, below most known-image scores.}
 \label{fig:scores}
 \end{figure}
 
@@ -247,8 +250,9 @@ familiar-host unknown mode.}
 \includegraphics[width=0.90\linewidth]{figures/fig4_false_acceptance_destinations_top6.pdf}
 \caption{The six most frequent true-unknown to predicted-known destinations for familiar-host test
 unknowns accepted at the frozen thresholds, pooled over 3 seeds per arm (A: 137 unknown images, 411
-seed-level judgments per arm; B: 132, 396). The dominant confusions pair visually similar diseases on the
-same host; the full top-ten ranking and a per-image prediction gallery are in the notebook.}
+seed-level judgments per arm; B: 132, 396). Most of the dominant confusions pair visually similar
+diseases on the same host, though several cross hosts; the full top-ten ranking and a per-image
+prediction gallery are in the notebook.}
 \label{fig:dest}
 \end{figure}
 
@@ -256,8 +260,8 @@ same host; the full top-ten ranking and a per-image prediction gallery are in th
 The direct answer to the coursework question is no under the pre-registered criteria: lesion-mask
 supervision preserved known-class recognition but did not measurably improve rejection of held-out
 diseases on familiar hosts. Assignment~A moved slightly positive and Assignment~B slightly negative, and
-neither approached the 0.02 gain the hypothesis required. The mechanism failure is visible in
-Figure~\ref{fig:scores}: with these features, familiar-host unknowns simply score like known images.
+neither approached the 0.02 gain the hypothesis required. Figure~\ref{fig:scores} is consistent with such a
+mechanism failure: with these features, familiar-host unknowns simply score like known images.
 
 The qualitative validation diagnostics in the notebook point to the same conclusion from the other
 direction. The lesion branch's pixel heatmaps did highlight visible symptoms, including on untrained
@@ -278,10 +282,18 @@ fair: both arms shared initialisation, augmentation, budget, and search, and eve
 frozen before test inference.
 
 \section{AI-use disclosure and contributions}
-Yang Hongyao is responsible for the final review of the submitted work and for presenting the project.
-Song Xinru built the architecture and the model pretraining. Yang Zhicheng is responsible for the model
-visualisations and the report writing. [TODO: confirm this statement reflects each member's actual work
-and add student identifiers.]
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Member & Student ID & Contribution \\
+\midrule
+Yang Hongyao & 2363361 & Final review of the submitted work; project presentation \\
+Song Xinru & 2363360 & Model architecture and pretraining \\
+Yang Zhicheng & 2363677 & Model visualisations; report writing \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 AI tools were used, with the authors remaining responsible for correctness, originality, citations, and
 reproducibility. An OpenAI Codex CLI agent assisted with data-audit scripting, experiment design, and
