@@ -295,17 +295,18 @@ Yang Hongyao & 2363361 & Final review of the submitted work; project presentatio
 \end{tabular}
 \end{center}
 
-AI tools were used, with the authors remaining responsible for correctness, originality, citations, and
-reproducibility. An OpenAI Codex CLI agent assisted with data-audit scripting, experiment design, and
-notebook implementation. A GitHub Copilot agent (VS Code, November 2026 sessions) assisted with figure
-redesign, including a programmatic readability audit, and with drafting and editing this report. The
-project's academic-humanizer and scientific-visualization procedure guides were applied in prose editing
-and figure quality checks.
+AI tools were used to support the research workflow, with the authors responsible for experimental
+decisions, methodological choices, interpretation, correctness, originality, citations, and
+reproducibility. An OpenAI Codex CLI agent assisted with data-audit scripting, experiment planning, and
+notebook implementation under the authors' direction. A GitHub Copilot agent (VS Code, November 2026
+sessions) supported figure refinement, readability checks, and report drafting and editing. AI-assisted
+outputs were reviewed by the authors, who retained responsibility for the final scientific content and
+presentation.
 
-Outputs were verified by the checks the notebook records. These are the dataset ZIP MD5, manifest and
-checkpoint SHA-256 checksums, and independent recomputation of all reported metrics from the per-image
-prediction files (912 comparisons, maximum absolute deviation $7.8\times10^{-16}$). The frozen
-configuration files and local execution on Apple MPS were also checked (Python 3.12, PyTorch 2.8.0,
+Outputs were verified through the checks documented in the notebook, including the dataset ZIP MD5,
+manifest and checkpoint SHA-256 checksums, and independent recomputation of all reported metrics from
+per-image prediction files (912 comparisons, maximum absolute deviation $7.8\times10^{-16}$). Frozen
+configurations and local execution on Apple MPS were also checked (Python 3.12, PyTorch 2.8.0,
 torchvision 0.23.0; the 24-run grid took approximately 3.7 hours). Training followed the PyTorch
 transfer-learning workflow \citep{chilamkurthy2025transfer}.
 
