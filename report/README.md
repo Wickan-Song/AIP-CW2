@@ -65,7 +65,9 @@ mechanism wording (consistent with, not visible in). The PDF remains
 exactly 5 pages (caption/float spacing tightened slightly to absorb the
 added text).
 
-Everything else is content-complete: hypothesis, protocol, methods, frozen
-results, negative-result interpretation, limitations, AI-use disclosure, and
-references. Prose has been through the academic-humanizer audit (two passes):
-no data number, citation key, or label changed between passes.
+Check the separate notebook and video against the task sheet before
+submission. Everything else is content-complete: hypothesis, protocol,
+methods, frozen results, negative-result interpretation, limitations,
+AI-use disclosure, and references. Prose has been through the
+academic-humanizer audit (two passes): no data number, citation key, or
+label changed between passes.

@@ -17,6 +17,7 @@ Run:  .venv/bin/python report_figures.py
 Outputs: artifacts/formal/figures/report/
 """
 
+import argparse
 import json
 import sys
 import textwrap
@@ -709,7 +710,7 @@ def main():
     fig5_oscr_curves()
     fig6_shared_unseen()
     fig7_confusion_matrices()
-    fig7_host_confusion("_report")
+    fig7_host_confusion(name_suffix="_report")
     fig7b_confusion_by_host()
     fig8_training_curves()
     fig9_prediction_gallery()
@@ -746,4 +747,7 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--outdir", type=Path, default=OUT, help="Directory for regenerated figures.")
+    OUT = parser.parse_args().outdir.resolve()
     main()
