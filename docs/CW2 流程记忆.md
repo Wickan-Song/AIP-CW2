@@ -69,7 +69,7 @@ PlantSeg v7 来自 [Zenodo 固定版本](https://zenodo.org/records/17719108)，
 
 ## Astra 第一部分复查（2026-11-10）
 
-详细英文检查记录见 [CW2_part1_review.md](CW2_part1_review.md)。复查了任务单、Notebook、冻结清单和模型权重，并在新内核执行数据部分。
+详细英文检查记录 `CW2_part1_review.md` 已随 2026-12-12 最终清理移出 `docs/`，全文在 git 历史。复查了任务单、Notebook、冻结清单和模型权重，并在新内核执行数据部分。
 
 - A/B 类别角色、原始分区、目标编号和排除规则符合当前阶段要求，清单校验值与 checkpoint 一致。
 - 独立加载第 15 轮权重，在 278 张已知验证图上答对 219 张。准确率 78.776978%，独立计算 Macro-F1 0.76613552，与原结果吻合。
@@ -107,7 +107,7 @@ Notebook 保存了三种分数在两组未知图上的 AUOSCR、AUROC 和 OSCR �
 
 ## 病斑监督试验复查（2026-11-11）
 
-详细英文记录见 [CW2_lesion_pilot_review.md](CW2_lesion_pilot_review.md)。本次重新执行了数据审计、加载两份 checkpoint 并对同一批 374 张验证图重新预测；没有重训 20 轮，也没有做测试集模型预测。Notebook、原始清单、权重和原验证 JSON 均保持原样。
+详细英文记录 `CW2_lesion_pilot_review.md` 已随 2026-12-12 最终清理移出 `docs/`，全文在 git 历史。本次重新执行了数据审计、加载两份 checkpoint 并对同一批 374 张验证图重新预测；没有重训 20 轮，也没有做测试集模型预测。Notebook、原始清单、权重和原验证 JSON 均保持原样。
 
 - 未发现本轮试验中阻断继续工作的实现或计分错误。重新核对 A/B 划分、已知训练类限制、相同初始分类权重、前三批共 96 张训练图的增强和顺序、两组 20 轮学习率日程，均通过。
 - 病斑辅助损失确实给共享 layer2 产生梯度；填充区域梯度为零，修改填充区 logits 不改变病斑损失；验证两条分类前向路径一致，只需要 RGB。
@@ -173,14 +173,16 @@ Notebook 保存了三种分数在两组未知图上的 AUOSCR、AUROC 和 OSCR �
 - 结构按任务单 §6.2：问题与动机（含预注册假设）、相关工作（区分拒识/识别未见类/健康弃权三种设定，定位为新的受控比较）、数据与协议（两次去重审计、A/B 角色、泄露防护、冻结清单）、方法（匹配双臂 + 病灶分割辅助损失 0.25 权重、三种打分、阈值规则）、实验与结果（主结果未达 +0.02 门槛：A +0.0071、B −0.0020；已知类持平）、解释与局限、AI 声明与文献。
 - 报告用图为 `report_figures.py` 的紧凑变体：目的地分析图改 top-6（183×78mm），预测画廊保留在 Notebook、两个关键例子写进正文；其余四图原样。编译后逐项核对过页数（5）、无未定义引用、无 overfull、关键数字全部在文（0.6245/0.6316/+0.0071/0.6007/0.5987 等）。
 - 2026-11-24 补充：按任务单 §6.3 "可读子集入报告、全矩阵留 Notebook" 的指引，新增紧凑宿主级混淆图 `fig7_host_confusion_report`（1×2、7×7 带计数、lesion 组、183×84mm，通过可读性审计），§5.2 增加引用与同宿主错误占比；为守住 5 页撤下分区构成图（计数仍在 §3 正文，Notebook 可再生），参考文献降为 footnotesize、微缩 fig3/fig5。重编译后仍为 5 页、零 overfull、关键数字齐全。
-- 待补两处（红色 TODO）：作者姓名学号；个人/小组贡献声明。任务单要求的视频与干净 Colab/Kaggle 复现仍是独立待办。
-- 写作过程应用了仓库内 academic-humanizer（两轮：初稿连贯性 + 定稿前按 Layer 目录审计拆分 6 个超长句、核查无夸大动词与模板用语）与 scientific-visualization（图片尺寸/可读性下限、紧凑变体重绘）两个 skill；AI 声明一节如实写明工具、任务与核验方式。
+- 2026-11-26 修复 fig3（报告中的 Figure 1，配对种子图）：原实现用 `sharex="col"` 让同一列上下两个面板共用 x 轴，但上排是 AUOSCR（0.57–0.65）、下排是 macro-F1（0.68–0.79），后设置的 macro-F1 范围覆盖了 AUOSCR 面板的 x 轴，导致上排散点全部落在可视范围外、对角线只剩残段。已去掉列共享，每个面板独立设置方形坐标范围并各自标注 x 轴；程序化复核四个面板均为方形、散点在范围内、对角线贯穿全幅。顺带把正文与图注中 B 的 macro-F1 配对差从 +0.0014 改为精确值 +0.0013（0.001347），与图标题一致。`main()` 现在同时生成报告用的 top-6 目的地图，不再产出重复的默认名副本。
+- 2026-11-28 文稿定稿（academic-humanizer 两轮）：按 Layer 1/2 目录审计并改写全文，拆分 14 个超长句（最长 61→40 词，均句长 22.1→18.3 词），零数据数字、零引用键改动（逐 token 对比 HEAD）。§6 补上"热图为定性、未对照掩膜评分、不能当分割精度"的限定（Layer 4）。按成员提供的分工补写 §7 贡献声明（Yang Hongyao 终审与演示；Song Xinru 架构与模型预训练；Yang Zhicheng 模型可视化与报告撰写）及作者栏；未替团队声明"全体理解工作"，留 TODO 请确认。为守住 5 页微缩 fig2/fig4/fig5/fig7 并收紧浮动与文献行距，缩后最小字号 ≥6.3pt。剩两处 TODO：三位学号、分工确认。
+- 2026-12-12 按人工核对意见修订（数值均已用 `test_results.json` 与逐图预测文件复核）：图3 图注 A 病斑组同寄主错误 190/316→190/317（图示病斑组，1470×(1−0.7844)≈317）；§5.2 B 组最大误接收流向改为 zucchini powdery mildew→zucchini yellow mosaic virus（44/42 张），apple rust→apple scab（29/30 张）为第二大；"最常见混淆均为同寄主"改为"多数同寄主、也有跨寄主"（apple mosaic→soybean mosaic、corn NLB→wheat septoria blotch、corn rust→wheat stripe rust）；表1 图注删去不存在的 AUROC 列与"± 为配对差值"的错述，并加注"正文差值按未舍入均值计算"（解释 B 组 macro-F1 差 +0.0013 与表内 0.7031−0.7017=+0.0014 的差异）；§6 "机制失败在图4中可见"改为"与图4一致"；阈值表述从"落在未知类众数内"改为"落在未知类分布主体内、低于多数已知分"；点明已知类测试接受率 91–93% 低于校准 95.11–95.12% 属验证→测试下滑。作者栏补学号（Yang Hongyao 2363361、Song Xinru 2363360、Yang Zhicheng 2363677），§7 贡献声明改三列表格（成员/学号/分工）。为守住 5 页：正文压缩、贡献表用 footnotesize、caption skip 4→2.5pt、floatsep/textfloatsep 6/7→5/6pt、bibsep 1.5→0.5pt、\maketitle 后 -6→-7mm；重编译仍为 5 页、零 overfull，两处红色 TODO 已全部消除。
+- 2026-12-12（同日第二批）Notebook 提交合规化，对应任务单 §1.2/§6.1/§6.3：两份 Notebook 标题格补团队成员与学号；`Formal_Experiment.ipynb` 在标题后新增「Team and how to run this notebook」格（全新 Colab/Kaggle 环境的 clone→pip→download_release_assets→verify 步骤、查看/复训两种模式、硬件与约 3.7 小时运行时说明，全仓库相对路径、无私有路径与凭据）；「Report figures」说明改为如实区分两个生成器（`formal_figures.py` 出 Notebook 图、`report_figures.py` 出报告图），并新增一格实际调用 `report_figures` 的 8 个图函数（fig1 分区构成、报告五图、完整 top-10 目的地图、fig7b 四个宿主级面板）再生并展示，附带可读性审计断言——报告正文指向 Notebook 的每一处（分区构成图、四宿主面板、完整排名、OSCR 曲线、画廊、全矩阵、验证诊断）现在都真实可在 Notebook 中复现；再新增「Validation diagnostics」一节展示两张病斑叠加图并渲染 `validation_findings.md`（对应报告 §5.2/§6 引用的验证诊断）。随后用 `.venv` 内核整本执行查看模式一遍：16 格全部零错误，`manifest.json` 重生后与冻结哈希 bd98c23f… 逐字节一致，Notebook 图 PNG 重生逐字节一致（PDF 仅创建日期元数据差异，已还原），冻结链条未动。`SHA256SUMS.txt` 同步更新两份 Notebook，并修复交接后遗留的过期校验值（`.gitignore`、`README.md`、本文件）。同日清理：删除 `docs/report_draft.md`——该草稿无任何引用、不在校验清单内，内容已被 `report/main.tex` 取代并修正，留存反而与最终报告矛盾；应作者要求，两份阶段复查记录（`CW2_part1_review.md`、`CW2_lesion_pilot_review.md`）一并移出 `docs/`，全文可从 git 历史找回，正式实验的独立复查仍在 `review/`；`.github/skills/` 下的 academic-humanizer 与 scientific-visualization 两个 skill 包整体删除（该目录本就被 `.gitignore` 排除、从未进入提交包，其历史用途仍如实记录在报告 §7 的 AI 声明和本文件的写作记录里，需要时可从各自上游仓库重新获取）；根 README 同日重写为最小提交版——删除全部 agent 相关内容（Codex/AGENTS.md 引导）、项目快照状态段与"文件在哪里"导航表，仅保留快速开始、正式结果、数据来源与检查运行四节。分工声明内容仍建议提交前由三位成员最终确认。视频与干净 Colab/Kaggle 实测复现仍是仅剩的独立待办。
+- 2026-12-12（第三批）与 main 汇合：main 在 11-26~29 由 Hongyao 并行完成英文 README（含 slides 链接）、`presentation/AIP304_CW2_Slides.pdf`、Notebook 面向阅卷的 Quick start/clone/RESTORE_ASSETS/RUN_INFERENCE 格与 `.cw2_outputs/` 非破坏重跑设计、报告作者行与 190/317、+0.0013 修正。合并决议（作者选定）：README 取 main 英文版；报告取本地全文（含全部人工核对修正）并采用 main 的作者顺序加学号（Xinru Song 2363360、Zhicheng Yang 2363677、Hongyao Yang 2363361），分工表行序同步；Notebook 以 main 的 17 格为基（重跑隔离设计全保留），标题格加团队行、marker-report-figures 格扩展为再生后展示 8 张报告图、追加本地验证诊断两格（共 19 格），整本执行零错误、冻结 `manifest.json` 逐字节不变；`report_figures.py` 取 main 的 `--outdir` 关键字形式并保留本地 fig3 轴修复；`SHA256SUMS.txt` 以 main 版为基重建（删除两份已移出的复查记录条目、刷新 Notebook 与本文件哈希），`verify_package.py --full` 全绿（15,657 个文件）。
+- 写作过程应用了 academic-humanizer（两轮：初稿连贯性 + 定稿前按 Layer 目录审计拆分 6 个超长句、核查无夸大动词与模板用语）与 scientific-visualization（图片尺寸/可读性下限、紧凑变体重绘）两个 skill；AI 声明一节如实写明工具、任务与核验方式。
 
 ## 下一步
 
-继续整理相关方法、分析代表性误判、完成单张图推理演示，并验证干净云端环境。报告和视频完成后按交接清单打包。
-
-最终交一份可在干净 Colab 或 Kaggle 环境运行的 Notebook、一份最多 5 页的 PDF 和一个最多 3 分钟的露脸演示视频。截止时间为 2026-12-13 23:59。报告需说明 AI 使用与核验方式，组队时写贡献声明。当前可记录 Codex 协助数据审计、实验设计和 Notebook 实现，核验包括 MD5、清单统计、病斑预览和本机执行结果。
+剩余待办只有三件：三位成员确认分工表述；录制不超过 3 分钟、露脸讲解并演示推理的视频（问题、一次可用推理演示、一个关键结果、一个局限，说明 Option 2 并报出团队）；在干净 Colab 或 Kaggle 环境实测一次复现（Notebook 开头的步骤已写好，`download_release_assets.py` 从公开 Release 拉数据与权重，无需凭据）。视频完成后按交接清单打包提交。截止时间为 2026-12-13 23:59。
 
 ## 交接包的原始需求记录
 

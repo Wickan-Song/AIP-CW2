@@ -2,7 +2,7 @@
 
 **Reviewer:** Colin (personal branch `colin/review-writing`)
 **Date:** 2026-11-11
-**Scope:** fresh, full review of the completed implementation / experiments / analysis work, deliberately ignoring the earlier reviews (`docs/CW2_part1_review.md`, `docs/CW2_lesion_pilot_review.md`, `artifacts/review_20261111/`). Reference point: `docs/AIP304 CW2 Task Sheet.pdf` (§2 dataset & protocol, §4.2 split construction, §5.1 investigation, §5.2 metrics).
+**Scope:** fresh, full review of the completed implementation / experiments / analysis work, deliberately ignoring the earlier reviews (`docs/CW2_part1_review.md` and `docs/CW2_lesion_pilot_review.md`, both since removed from the package on 2026-12-12 and retrievable from git history, plus `artifacts/review_20261111/`). Reference point: `docs/AIP304 CW2 Task Sheet.pdf` (§2 dataset & protocol, §4.2 split construction, §5.1 investigation, §5.2 metrics).
 **Method:** static code review of `formal_manifest.py` / `formal_training.py` / `formal_evaluation.py` plus five reproducible audit scripts in this directory that re-derive every checkable claim from the frozen artifacts. No dataset download or weight reload was needed for this review: every headline number is recomputable from `artifacts/formal/` alone.
 
 ## Verdict

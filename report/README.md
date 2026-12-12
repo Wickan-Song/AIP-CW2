@@ -41,6 +41,33 @@ booktabs, titlesec, microtype, hyperref). The compiled result is `main.pdf`
   pages; its counts appear in §3 of the report text.
 - `main.pdf` — compiled deliverable.
 
-## Submission checks
+## Before submission (resolved 2026-12-12)
 
-The repository PDF is five pages and lists all three team members with a shared acknowledgement. Check the separate notebook and video against the task sheet before submission.
+1. `\author{...}` — student identifiers filled in: Yang Hongyao (2363361),
+   Song Xinru (2363360), Yang Zhicheng (2363677).
+2. §7 — the contribution statement is now a Member / Student ID /
+   Contribution table (Yang Hongyao: final review and presentation;
+   Song Xinru: architecture and model pretraining; Yang Zhicheng: model
+   visualisation and report writing). The team should still confirm the
+   division matches the actual work before submitting.
+
+A 2026-12-12 fact-check pass against the frozen artifacts fixed: the
+Figure 3 caption count (A lesion 190/317, was 190/316), the Assignment B
+largest false-acceptance flow (zucchini powdery mildew → zucchini yellow
+mosaic virus, with apple rust → apple scab second), cross-host
+confusions acknowledged in §5.2, the Table 1 caption (no AUROC column,
+± is the cross-seed SD; differences are computed from unrounded means,
+which is why the macro-F1 difference reads +0.0013, not the +0.0014 the
+rounded entries give), the threshold placement wording (bulk of the
+familiar-host unknown distribution, not the mode), the validation-to-test
+known-acceptance drop (91–93% vs 95.11–95.12% calibration), and the §6
+mechanism wording (consistent with, not visible in). The PDF remains
+exactly 5 pages (caption/float spacing tightened slightly to absorb the
+added text).
+
+Check the separate notebook and video against the task sheet before
+submission. Everything else is content-complete: hypothesis, protocol,
+methods, frozen results, negative-result interpretation, limitations,
+AI-use disclosure, and references. Prose has been through the
+academic-humanizer audit (two passes): no data number, citation key, or
+label changed between passes.
